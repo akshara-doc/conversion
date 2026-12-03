@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'self' blob:; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script src="../assets/js/common.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== EDIT PER TOOL: SEO meta ===== -->
+    <meta name="description" content="Free online Base64 Encoder and Decoder. Encode text to Base64 or decode Base64 to text, PDF, or images.">
+    <meta name="keywords" content="Base64 encoder, Base64 decoder, base64 to text, base64 to image, base64 tool">
+    <meta name="author" content="Developer Toolkit">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Base64 Encoder & Decoder | Developer Toolkit">
+    <meta property="og:description" content="Encode text to Base64 or decode Base64 to text, PDF, or images.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Base64 Encoder &amp; Decoder — Developer Toolkit</title>
+    <!-- ===== /EDIT PER TOOL ===== -->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+
+    <!-- =========================================================
+         SHARED DESIGN SYSTEM  (identical on every page — do not edit)
+         ========================================================= -->
+    <style>
+        :root {
+            --bg:#f7f8fa; --surface:#fff; --surface-2:#f1f3f6; --border:#e5e8ee; --border-strong:#d5dae2;
+            --ink:#0b1220; --muted:#5b6472; --faint:#8b93a3;
+            --brand:#2563eb; --brand-ink:#1d4ed8; --brand-weak:#eaf0ff;
+            --ok:#067647; --ok-weak:#e8f6ee; --danger:#dc2626; --warn:#b45309;
+            --shadow-sm:0 1px 2px rgba(11,18,32,.05);
+            --shadow:0 1px 3px rgba(11,18,32,.06),0 10px 24px -14px rgba(11,18,32,.18);
+            --shadow-lg:0 2px 6px rgba(11,18,32,.08),0 22px 44px -20px rgba(37,99,235,.30);
+            --font:'Inter',system-ui,-apple-system,sans-serif;
+            --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+            --r-sm:8px; --r:12px; --topbar:60px;
+        }
+        [data-theme="dark"]{
+            --bg:#0b0f17; --surface:#121826; --surface-2:#0f1523; --border:#1e2636; --border-strong:#2b3547;
+            --ink:#e8ecf3; --muted:#9aa4b2; --faint:#6b7688;
+            --brand:#60a5fa; --brand-ink:#93c5fd; --brand-weak:rgba(37,99,235,.16);
+            --ok:#34d399; --ok-weak:rgba(16,185,129,.16); --danger:#f87171; --warn:#fbbf24;
+            --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+            --shadow:0 1px 3px rgba(0,0,0,.5),0 14px 30px -16px rgba(0,0,0,.7);
+            --shadow-lg:0 2px 8px rgba(0,0,0,.55),0 26px 52px -22px rgba(96,165,250,.4);
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;}
+        a{color:inherit;text-decoration:none;}
+        .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--brand);color:#fff;padding:10px 16px;border-radius:var(--r-sm);}
+        .skip:focus{left:12px;}
+        .wrap{max-width:1320px;margin:0 auto;padding:0 24px;width:100%;}
+
+        .topbar{position:sticky;top:0;z-index:60;height:var(--topbar);display:flex;align-items:center;gap:16px;padding:0 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border);}
+        .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;}
+        .brand .mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--brand);color:#fff;font-family:var(--mono);font-weight:600;font-size:13px;}
+        [data-theme="dark"] .brand .mark{color:#0b0f17;}
+        .brand .name{font-size:15px;}
+        .topbar .grow{flex:1;}
+        .nav-link{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:var(--r-sm);transition:color .15s,background .15s;}
+        .nav-link:hover{color:var(--ink);background:var(--surface-2);}
+        .icon-btn{width:36px;height:36px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:color .15s,border-color .15s;}
+        .icon-btn:hover{color:var(--ink);border-color:var(--border-strong);}
+
+        .tool-head{padding:26px 0 18px;border-bottom:1px solid var(--border);}
+        .crumbs{font-size:13px;color:var(--faint);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+        .crumbs a:hover{color:var(--ink);}
+        .tool-title{display:flex;align-items:center;gap:14px;}
+        .tool-title .ico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--brand-weak);color:var(--brand-ink);font-size:18px;}
+        [data-theme="dark"] .tool-title .ico{color:var(--brand);}
+        .tool-title h1{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0;}
+        .tool-title .tag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:4px 8px;border-radius:6px;}
+        .tool-sub{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:80ch;}
+
+        .btn{font-family:var(--font);font-size:13px;font-weight:500;padding:8px 13px;border-radius:var(--r-sm);cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:7px;transition:transform .12s,box-shadow .15s,background .15s,border-color .15s,color .15s;white-space:nowrap;}
+        .btn-primary{background:var(--brand);color:#fff;}
+        [data-theme="dark"] .btn-primary{color:#0b0f17;}
+        .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);}
+        .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--border-strong);}
+        .btn-secondary:hover{border-color:var(--brand);color:var(--brand-ink);}
+        [data-theme="dark"] .btn-secondary:hover{color:var(--brand);}
+        .btn-ghost{background:transparent;color:var(--muted);border-color:var(--border);}
+        .btn-ghost:hover{color:var(--danger);border-color:var(--danger);}
+        .btn.disabled,.btn:disabled{opacity:.45;pointer-events:none;}
+
+        main{flex:1;width:100%;}
+        .workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;}
+        @media(max-width:820px){.workspace{grid-template-columns:1fr;}}
+        .panel{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden;min-height:0;}
+        .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+        .panel-head .label{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;}
+        .panel-head .label i{color:var(--brand);}
+        .panel-actions{display:flex;gap:7px;flex-wrap:wrap;}
+        textarea{flex:1;width:100%;min-height:400px;padding:16px;border:0;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6;resize:vertical;outline:none;}
+        [data-theme="dark"] textarea{background:var(--surface-2);}
+        textarea::placeholder{color:var(--faint);}
+        textarea:focus{box-shadow:inset 0 0 0 2px var(--brand-weak);}
+
+        .output-box{flex:1;min-height:400px;padding:16px;background:var(--surface-2);overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.6;}
+        .output-box .success{color:var(--ink);white-space:pre-wrap;word-break:break-word;}
+        .error{color:var(--danger);font-weight:500;padding:10px 12px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--danger) 10%,transparent);border-left:3px solid var(--danger);}
+        img.image-viewer{max-width:100%;max-height:600px;display:block;margin:0 auto;border-radius:var(--r-sm);}
+        embed{border-radius:var(--r-sm);}
+
+        footer{border-top:1px solid var(--border);padding:20px 0;margin-top:40px;}
+        .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+        .foot .c{font-size:13px;color:var(--faint);}
+
+        .fade-in{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;}
+        .fade-in.visible{opacity:1;transform:none;}
+        @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}.fade-in{opacity:1;transform:none;}}
+        @media(max-width:620px){.topbar .name{display:none;}.tool-title h1{font-size:20px;}}
+        .hidden{display:none!important;}
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <!-- ===== SHARED: TOP BAR ===== -->
+    <div class="topbar">
+        <a href="../index.html" class="brand" aria-label="Developer Toolkit — home">
+            <span class="mark">{ }</span><span class="name">Developer Toolkit</span>
+        </a>
+        <div class="grow"></div>
+        <a href="../index.html" class="nav-link"><i class="fas fa-arrow-left" style="margin-right:6px"></i>All tools</a>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <main id="main">
+        <div class="wrap">
+            <!-- ===== EDIT PER TOOL: header ===== -->
+            <div class="tool-head fade-in">
+                <div class="crumbs"><a href="../index.html">Home</a> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span>Base64 Encoder / Decoder</span></div>
+                <div class="tool-title">
+                    <span class="ico"><i class="fas fa-key"></i></span>
+                    <h1>Base64 Encoder &amp; Decoder</h1>
+                    <span class="tag">UTIL</span>
+                </div>
+                <p class="tool-sub">Encode text to Base64, or decode Base64 back to text — with automatic preview for PDFs and images.</p>
+            </div>
+            <!-- ===== /EDIT PER TOOL: header ===== -->
+
+            <!-- ===== EDIT PER TOOL: workspace ===== -->
+            <div class="workspace fade-in">
+                <!-- Input panel -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="label"><i class="fas fa-key"></i> Input Text / Base64</span>
+                        <div class="panel-actions">
+                            <button id="encode-btn" class="btn btn-primary"><i class="fas fa-lock"></i> Encode</button>
+                            <button id="decode-btn" class="btn btn-secondary"><i class="fas fa-unlock"></i> Decode</button>
+                            <button id="clear-btn" class="btn btn-ghost"><i class="fas fa-trash-alt"></i> Clear</button>
+                        </div>
+                    </div>
+                    <textarea id="base64-input" placeholder="Enter text to encode or Base64 to decode…"></textarea>
+                </div>
+
+                <!-- Output panel -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="label"><i class="fas fa-code"></i> Output</span>
+                        <div class="panel-actions">
+                            <button id="download-btn" class="btn btn-secondary disabled" disabled><i class="fas fa-download"></i> Download</button>
+                            <button id="fullscreen-btn" class="btn btn-secondary disabled" disabled><i class="fas fa-expand"></i> Fullscreen</button>
+                            <button id="copy-btn" class="btn btn-secondary disabled" disabled><i class="fas fa-copy"></i> Copy</button>
+                        </div>
+                    </div>
+                    <div id="output-box" class="output-box"></div>
+                </div>
+            </div>
+            <!-- ===== /EDIT PER TOOL: workspace ===== -->
+        </div>
+    </main>
+
+    <!-- ===== SHARED: FOOTER ===== -->
+    <footer>
+        <div class="wrap foot">
+            <span class="c">© 2025 Developer Toolkit</span>
+        </div>
+    </footer>
+
+    <!-- ===== SHARED: THEME SCRIPT ===== -->
+    <script src="../assets/js/utilitytools-base64-1.js"></script>
+
+    <!-- ===== EDIT PER TOOL: tool logic (unchanged from your original) ===== -->
+    <script src="../assets/js/utilitytools-base64-2.js"></script>
+    <!-- ===== /EDIT PER TOOL: tool logic ===== -->
+</body>
+</html>
